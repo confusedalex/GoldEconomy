@@ -7,12 +7,14 @@
 
 ## Introduction
 
-TheGoldEconomy is a powerful economy plugin that allows servers to
-manage their gold-based currency through a bank system. Players can
-deposit and withdraw gold and send money to each other. With support
-for both gold nuggets, ingots and raw gold this plugin is designed to
-be lightweight, easy to configure, and fully compatible with popular
-plugins like Vault and Towny.
+TheGoldEconomy is an economy plugin where the currency are real gold
+items.  Players deposit gold into a bank account, withdraw it again
+and pay each other. There is no database and there is almost nothing
+to set up.
+
+It works with Vault and VaultUnlocked, so shop, auction and other
+economy plugins can use it. Towny bank plots and PlaceholderAPI are
+supported too.
 
 ## Features
 
@@ -20,17 +22,29 @@ plugins like Vault and Towny.
   - Nugget Mode: 1 Nugget = 1$
   - Ingot Mode: 1 Ingot = 1$
   - Raw Gold Mode: 1 Raw Gold = 1$
-- Extensive plugin comatability
-  - Vault support to work with other plugins
+- Extensive plugin compatibility
+  - Vault and VaultUnlocked support to work with other plugins
   - PlaceholderAPI
   - Towny bank plots
-- Option to completly remove gold drops from mobs
-- Many languages included
+- Folia support
+- Option to completely remove gold drops from mobs
+- 13 languages included, translated on [Weblate](https://hosted.weblate.org/projects/thegoldeconomy/)
 - No database required
 
-## Dependencies
+## Requirements
 
--  **[Vault](https://www.spigotmc.org/resources/vault.34315/)**
+- Paper (or Folia/Purpur) 1.21.11 or newer. Spigot is not supported.
+- **[VaultUnlocked](https://modrinth.com/plugin/vaultunlocked)** or **[Vault](https://www.spigotmc.org/resources/vault.34315/)**
+- Optional: PlaceholderAPI, Towny
+
+## Quick start
+
+1. Put TheGoldEconomy and VaultUnlocked (or Vault) in your `plugins` folder.
+2. Restart the server.
+3. Players can now use `/bank deposit` to put gold into their account and `/bank balance` to check it.
+
+The defaults work for most servers. If you want to change something,
+have a look at the config below.
 
 ## Additional Information
 
@@ -40,7 +54,7 @@ plugins like Vault and Towny.
 ### Player
 
 - **/bank balance | /balance | /bal**  
-  Displays your current bank balance (e.g, `/bank balance`).
+  Displays your current bank balance (e.g., `/bank balance`).
 - **/bank balance <player>**  
   Shows the balance of the specified player (e.g., `/bank balance Steve`).
 - **/bank deposit <gold>**  
@@ -51,6 +65,17 @@ plugins like Vault and Towny.
   Transfers the specified amount of gold to another player (e.g., `/bank pay Alex 20`).
 - **/bank baltop [length] | /baltop [length]**  
   Shows the players with the highest bank balances (default: top 10, e.g., `/bank baltop 5`).
+
+`/pay` works as a shortcut for `/bank pay`.
+
+### Admin
+
+- **/bank set <player> <gold>**  
+  Sets the bank balance of a player (e.g., `/bank set Steve 100`).
+- **/bank add <player> <gold>**  
+  Adds gold to the bank balance of a player (e.g., `/bank add Steve 10`).
+- **/bank remove <player> <gold>**  
+  Removes gold from a player. The bank balance is used first, then the gold in their inventory if they are online (e.g., `/bank remove Steve 10`).
   
 </details>
 
@@ -88,9 +113,12 @@ plugins like Vault and Towny.
 
 The following placeholders are available if using PlaceholderAPI
 
-- `thegoldeconomy_inventoryBalance`
-- `thegoldeconomy_bankbalance`
-- `thegoldeconomy_totalBalance`
+- `thegoldeconomy_inventoryBalance`  
+  Gold the player carries in their inventory
+- `thegoldeconomy_bankbalance`  
+  Gold in the bank account
+- `thegoldeconomy_totalBalance`  
+  Both added together
 
 </details>
 
@@ -102,29 +130,35 @@ The following placeholders are available if using PlaceholderAPI
 removeGoldDrop: true
 # Should the plugin check for updates? (default: true)
 updateCheck: true
-# Valid language are:
-# Brazilian Portuguese: pt_BR
-# Bulgarian: bg_BG
-# English: en_US
-# German: de_DE
-# Japanese: jp_JP
-# Norwegian: nb_NO
-# Polish: pl_PL
-# Simplified Chinese: zh_CN
-# Spanish: es_ES
+# Valid languages are:
+# Brazilian Portuguese: pt
+# Bulgarian: bg
+# English: en
+# German: de
+# Japanese: ja
+# Norwegian: nb
+# Polish: pl
+# Simplified Chinese: zh
+# Spanish: es
 # Tamil: ta
-# Turkish: tr_TR
+# Turkish: tr
 # Ukrainian: uk
 # Russian: ru
-language: "en_US"
+language: "en"
 # Do you want to restrict bank commands to bank plots (requires Towny)
 restrictToBankPlot: false
 # Prefix
 prefix: "TheGoldEconomy"
-# This value sets the base domination of the economy
+# This value sets the base denomination of the economy
 # 'nuggets' = 1 nugget is 1 currency, 1 ingot is 9, 1 block is 81
-# 'ingots'  = 1 ingots is 1 currency, 1 block is 9
+# 'ingots'  = 1 ingot is 1 currency, 1 block is 9
 # 'raw' = 1 raw gold is 1 currency, 1 block is 9
 base: "nuggets"
 ```
 </details>
+
+## Support
+
+- Found a bug or want a feature? Open an issue on [GitHub](https://github.com/confusedalex/GoldEconomy/issues).
+- Want to help with translations? You can do that on [Weblate](https://hosted.weblate.org/projects/thegoldeconomy/).
+- If you like the plugin, a follow here on Modrinth helps a lot.
