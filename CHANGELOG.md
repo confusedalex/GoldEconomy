@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Unreleased
 ### Added
 - added baltop command to view a leaderboard of all balances (thanks to @jnsthepigeon!)
+### Changed
+- Update checker now uses Modrinth instead of SpigotMC and the update warning links to the Modrinth page
 ## [2.1.1] - 2026-10-07
 As I implemented Folia support I just tested it with a single player on a Folia server. Turns out, that you need many,
 many players (or simulate some threads) to really find the errors and race condition. I'm sorry for any data loss or

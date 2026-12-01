@@ -2,7 +2,7 @@
 removeGoldDrop: true
 # Should the plugin check for updates? (default: true)
 updateCheck: true
-# Valid language are:
+# Valid languages are:
 # Brazilian Portuguese: pt
 # Bulgarian: bg
 # English: en
@@ -21,8 +21,8 @@ language: "en"
 restrictToBankPlot: false
 # Prefix
 prefix: "TheGoldEconomy"
-# This value sets the base domination of the economy
+# This value sets the base denomination of the economy
 # 'nuggets' = 1 nugget is 1 currency, 1 ingot is 9, 1 block is 81
-# 'ingots'  = 1 ingots is 1 currency, 1 block is 9
+# 'ingots'  = 1 ingot is 1 currency, 1 block is 9
 # 'raw' = 1 raw gold is 1 currency, 1 block is 9
 base: "nuggets"

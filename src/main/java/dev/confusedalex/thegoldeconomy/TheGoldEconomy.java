@@ -95,9 +95,9 @@ public class TheGoldEconomy extends JavaPlugin {
 
         // Update Checker
         if (getConfig().getBoolean("updateCheck")) {
-            new UpdateChecker(this, 102242).getVersion(version -> {
+            new UpdateChecker(this).getVersion(version -> {
                 if (!this.getDescription().getVersion().equals(version)) {
-                    getLogger().info(bundle.getString("warning.update"));
+                    getLogger().info(bundle.getString("warning.update") + " " + UpdateChecker.MODRINTH_URL);
                 }
             });
         }
