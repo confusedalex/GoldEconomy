@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "dev.confusedalex"
-version = "2.1.1"
+version = "2.1.3"
 val targetApiVersion = "1.21.11"
 
 repositories {
